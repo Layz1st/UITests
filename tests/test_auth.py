@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright, expect
+import pytest
 
-
+@pytest.mark.regres
 def test_wrong_email_or_password_authorization():  # Создаем тестовую функцию
     # Все остальные действия остаются без изменений
     with sync_playwright() as playwright:
