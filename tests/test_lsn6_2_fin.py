@@ -1,12 +1,10 @@
-from playwright.sync_api import sync_playwright, expect
+import pytest
+from playwright.sync_api import expect, Page
 
+@pytest.mark.regres
+def test_empty_courses_list(chromium_page_with_state: Page):
 
-def test_empty_courses_list():
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=False)
-        context = browser.new_context(storage_state='browser-state.json')
-        page = context.new_page()
-
+        page = chromium_page_with_state
         page.goto(
             "https://nikita-filonov.github.io/qa-automation-engineer-ui-course"
             "/#/courses",
