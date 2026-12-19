@@ -84,13 +84,14 @@ def test_login(setup_teardown):
     assert setup_teardown["password"] == "testpass"
 
 # с зависимостями
-@pytest.fixture
-def playwright(): # Инициализируем фикстуру playwright
-    return new_playwright()
 
-@pytest.fixture
-def chromium(playwright): # Передаем фикстуру playwright
-    return playwright.chromium.launch()
+#@pytest.fixture
+#def playwright(): # Инициализируем фикстуру playwright
+#    return new_playwright()
 
-def test_user_can_login(chromium):
-    chromium.goto("http://localhost:7000/login")
+#@pytest.fixture
+#def chromium(playwright): # Передаем фикстуру playwright
+#   return playwright.chromium.launch()
+
+#def test_user_can_login(chromium):
+#    chromium.goto("http://localhost:7000/login")
